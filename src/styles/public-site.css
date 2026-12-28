@@ -1163,3 +1163,318 @@
     text-align: left;
   }
 }
+
+
+/* ==========================================================================
+   Catálogo Real WhatsApp: Protocolo Vacinal, Pacotes Banho & Tosa e Antipulgas
+   ========================================================================== */
+.pub-h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--pub-ink);
+  letter-spacing: -0.02em;
+}
+
+.pub-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pub-sublead {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  color: var(--pub-muted);
+}
+
+.pub-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--pub-tint);
+  border: 1px solid var(--pub-border);
+  gap: 4px;
+}
+
+.pub-switch__btn {
+  height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--pub-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.pub-switch__btn.is-active {
+  background: var(--brand-blue);
+  color: #ffffff;
+}
+
+/* Protocolo vacinal */
+.pub-vaccines {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--pub-border);
+}
+
+.pub-vaccine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pub-vaccine-card {
+  background: var(--pub-surface);
+  border: 1px solid var(--pub-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pub-vaccine-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pub-vaccine-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.pub-vaccine-card__badge {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-green-soft);
+  color: var(--brand-green-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.pub-vaccine-card__meta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--pub-ink);
+}
+
+.pub-vaccine-card__desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--pub-muted);
+}
+
+/* Pacotes de Banho e Tosa */
+.pub-packages-box {
+  margin-top: 24px;
+  background: var(--pub-surface);
+  border: 1px solid var(--pub-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.pub-packages-box__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.pub-packages-box__rule {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--pub-muted);
+}
+
+.pub-packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pub-package-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--pub-border);
+  background: var(--pub-ground);
+  text-decoration: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.pub-package-item:hover {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue-soft);
+}
+
+.pub-package-item strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--brand-blue);
+}
+
+.pub-package-item span {
+  font-size: 0.8125rem;
+  color: var(--pub-muted);
+}
+
+.pub-package-item__cta {
+  margin-top: 6px;
+  color: var(--brand-green-ink) !important;
+  font-weight: 600;
+}
+
+.pub-benefits-list {
+  margin: 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--pub-border);
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 0.85rem;
+  color: var(--pub-ink);
+}
+
+.pub-benefits-list li::before {
+  content: '✓ ';
+  color: var(--brand-green-ink);
+  font-weight: 700;
+}
+
+/* Pet Shop actions & Carrapaticidas */
+.pub-petshop__head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pub-parasites {
+  margin: 28px 0 32px;
+  padding: 24px;
+  background: var(--pub-surface);
+  border: 1px solid var(--pub-border);
+  border-radius: var(--radius-lg);
+}
+
+.pub-parasites-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pub-parasite-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--pub-border);
+  background: var(--pub-ground);
+}
+
+.pub-parasite-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pub-parasite-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--pub-ink);
+}
+
+.pub-parasite-card__sub {
+  font-size: 0.8125rem;
+  color: var(--pub-muted);
+}
+
+.pub-parasite-card__days {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-blue-soft);
+  color: var(--brand-blue);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pub-parasite-card__rules {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.825rem;
+  color: var(--pub-muted);
+}
+
+.pub-parasite-card__rules li.is-ok {
+  color: var(--brand-green-ink);
+  font-weight: 500;
+}
+
+.pub-parasite-card__rules li.is-warn {
+  color: var(--status-warn-ink);
+}
+
+.pub-parasite-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pub-parasite-card__mfr {
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--pub-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pub-parasite-card__mfr:hover {
+  color: var(--brand-blue);
+}
+
+@media (max-width: 1080px) {
+  .pub-parasites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .pub-vaccine-grid,
+  .pub-packages-grid,
+  .pub-parasites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-parasites {
+    padding: 18px;
+  }
+}

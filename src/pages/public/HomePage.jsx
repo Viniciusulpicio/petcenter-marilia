@@ -73,6 +73,150 @@ const PETSHOP_CATEGORIES = [
   },
 ];
 
+const WHATSAPP_CATALOG_URL = 'https://wa.me/c/5514991943623';
+
+const VACCINE_PROTOCOLS = {
+  Cães: [
+    {
+      name: 'Múltipla / Polivalente (V10)',
+      start: 'A partir da 6ª semana de vida',
+      protocol: '3 a 4 doses com intervalo de 21 dias',
+      booster: 'Reforço anual',
+      details:
+        'Cinomose, Parvovirose, Coronavirose, Hepatite Infecciosa Canina, Adenovirose, Parainfluenza e Leptospirose.',
+    },
+    {
+      name: 'Antirrábica',
+      start: 'A partir da 12ª semana de vida',
+      protocol: 'Dose única inicial',
+      booster: 'Reforço anual',
+      details: 'Imunização obrigatória contra a raiva.',
+    },
+    {
+      name: 'Giardíase',
+      start: 'A partir da 8ª semana de vida',
+      protocol: '2 doses com intervalo de 4 semanas',
+      booster: 'Reforço anual',
+      details: 'Auxilia na proteção contra a infecção por Giardia.',
+    },
+    {
+      name: 'Antigripal',
+      start: 'A partir da 3ª semana de vida',
+      protocol: 'Conforme avaliação veterinária',
+      booster: 'Reforço anual',
+      details: 'Proteção contra tosse dos canis / gripe canina.',
+    },
+  ],
+  Gatos: [
+    {
+      name: 'Quíntupla ou Quádrupla Felina',
+      start: 'A partir da 8ª semana de vida',
+      protocol: '2 doses com intervalo de 21 dias',
+      booster: 'Reforço anual',
+      details: 'Proteção essencial contra as principais doenças respiratórias e virais felinas.',
+    },
+    {
+      name: 'Antirrábica',
+      start: 'A partir da 12ª semana de vida',
+      protocol: 'Dose única inicial',
+      booster: 'Reforço anual',
+      details: 'Imunização obrigatória contra a raiva.',
+    },
+  ],
+};
+
+const GROOMING_PACKAGES = [
+  {
+    name: '2 banhos',
+    cadence: 'Quinzenal',
+    whatsappText:
+      'Olá, Pet Center Marília! Gostaria de saber os valores do Pacote de 2 banhos (quinzenal).',
+  },
+  {
+    name: '4 banhos',
+    cadence: 'Semanal (meses com 4 semanas)',
+    whatsappText:
+      'Olá, Pet Center Marília! Gostaria de saber os valores do Pacote de 4 banhos (semanal).',
+  },
+  {
+    name: '5 banhos',
+    cadence: 'Semanal (meses com 5 semanas)',
+    whatsappText:
+      'Olá, Pet Center Marília! Gostaria de saber os valores do Pacote de 5 banhos (semanal).',
+  },
+];
+
+const GROOMING_BENEFITS = [
+  'Descontos especiais',
+  'Limpeza de orelhas',
+  'Corte de unhas',
+  'Dia e horário fixo',
+  'Prioridade em horário de tosas',
+  'Banhos especiais',
+  'Acessórios diferenciados',
+];
+
+const ANTIPARASITIC_CATALOG = {
+  Cães: [
+    {
+      name: 'Bravecto',
+      subtitle: 'Palatável para cães',
+      duration: '84 dias (12 semanas)',
+      minAge: 'A partir de 8 semanas de vida',
+      pregnancy: 'Liberado para fêmeas gestantes ou lactantes',
+      pregnancyOk: true,
+      manufacturerUrl: 'https://www.bravecto.com.br/cao',
+    },
+    {
+      name: 'NexGard Tradicional',
+      subtitle: 'Palatável para cães',
+      duration: '30 dias',
+      minAge: 'A partir de 8 semanas de vida',
+      pregnancy: 'Não indicado para gestantes ou lactantes',
+      pregnancyOk: false,
+      manufacturerUrl: 'https://nexgardbrasil.com.br/cachorro/produtos/nexgard',
+    },
+    {
+      name: 'NexGard Spectra',
+      subtitle: 'Palatável para cães',
+      duration: '30 dias',
+      minAge: 'A partir de 8 semanas de vida',
+      pregnancy: 'Não indicado para gestantes ou lactantes',
+      pregnancyOk: false,
+      manufacturerUrl: 'https://nexgardbrasil.com.br/cachorro/produtos/nexgard-spectra',
+    },
+    {
+      name: 'Simparic',
+      subtitle: 'Palatável para cães',
+      duration: '35 dias',
+      minAge: 'A partir de 8 semanas de vida',
+      pregnancy: 'Não indicado para gestantes ou lactantes',
+      pregnancyOk: false,
+      manufacturerUrl: 'https://www2.zoetis.com.br/especies/caes-e-gatos/caes/simparic/',
+    },
+  ],
+  Gatos: [
+    {
+      name: 'Bravecto Gatos',
+      subtitle: 'Carrapaticida e pulicida',
+      duration: '84 dias (12 semanas)',
+      minAge: 'Conforme orientação veterinária',
+      pregnancy: 'Consulte o peso e faixa etária no balcão',
+      pregnancyOk: true,
+      manufacturerUrl: 'https://www.bravecto.com.br/gato',
+    },
+    {
+      name: 'Banni 3',
+      subtitle: 'Carrapaticida e pulicida',
+      duration: '49 dias',
+      minAge: 'Conforme orientação veterinária',
+      pregnancy: 'Consulte indicação para o seu felino',
+      pregnancyOk: true,
+      manufacturerUrl: null,
+    },
+  ],
+};
+
 const DEMO_REPORTS = [
   { code: 'PCM-2026-0146', label: 'PCM-2026-0146 · Thor' },
   { code: 'PCM-2026-0148', label: 'PCM-2026-0148 · Mia' },
@@ -89,6 +233,8 @@ export function HomePage({ onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [protocolInput, setProtocolInput] = useState('');
   const [protocolError, setProtocolError] = useState('');
+  const [vaccineSpecies, setVaccineSpecies] = useState('Cães');
+  const [antiparasiticSpecies, setAntiparasiticSpecies] = useState('Cães');
 
   const defaultWhatsAppUrl = buildBookingWhatsAppUrl({
     service: 'Atendimento na Pet Center Marília',
@@ -348,6 +494,47 @@ export function HomePage({ onNavigate }) {
               </div>
             </div>
           </div>
+
+          {/* Protocolo Vacinal Real (Cães e Gatos) */}
+          <div className="pub-container pub-vaccines">
+            <div className="pub-subhead">
+              <div>
+                <h3 className="pub-h3">Protocolo vacinal de referência</h3>
+                <p className="pub-sublead">
+                  Qualquer vacina abaixo é aplicada somente sob orientação do médico-veterinário.
+                </p>
+              </div>
+              <div className="pub-switch" role="tablist" aria-label="Espécie do protocolo vacinal">
+                {['Cães', 'Gatos'].map((sp) => (
+                  <button
+                    key={sp}
+                    type="button"
+                    role="tab"
+                    aria-selected={vaccineSpecies === sp}
+                    className={`pub-switch__btn ${vaccineSpecies === sp ? 'is-active' : ''}`}
+                    onClick={() => setVaccineSpecies(sp)}
+                  >
+                    {sp}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="pub-vaccine-grid">
+              {VACCINE_PROTOCOLS[vaccineSpecies].map((vac) => (
+                <article key={vac.name} className="pub-vaccine-card">
+                  <div className="pub-vaccine-card__top">
+                    <h4 className="pub-vaccine-card__title">{vac.name}</h4>
+                    <span className="pub-vaccine-card__badge">{vac.booster}</span>
+                  </div>
+                  <p className="pub-vaccine-card__meta">
+                    <strong>Início:</strong> {vac.start} · <strong>Protocolo:</strong> {vac.protocol}
+                  </p>
+                  <p className="pub-vaccine-card__desc">{vac.details}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* 4. Banho & Tosa + Agendador Rápido Interativo */}
@@ -372,35 +559,41 @@ export function HomePage({ onNavigate }) {
                 className="pub-grooming__photo"
               />
 
-              <dl className="pub-grooming__details">
-                <div>
-                  <dt>Banho, tosa e hidratação</dt>
-                  <dd>
-                    Banho com produtos adequados ao tipo de pelagem, hidratação profunda e tosa
-                    higiênica ou da raça.
-                  </dd>
+              <div className="pub-packages-box">
+                <div className="pub-packages-box__head">
+                  <h3 className="pub-h3">Pacotes de Banho e Tosa</h3>
+                  <span className="pub-packages-box__rule">
+                    Pagamento antecipado no 1º dia do pacote
+                  </span>
                 </div>
-                <div>
-                  <dt>Aparar unhas e limpeza de orelhas</dt>
-                  <dd>
-                    Cuidados essenciais de rotina feitos com calma e atenção ao bem-estar do pet.
-                  </dd>
+
+                <div className="pub-packages-grid">
+                  {GROOMING_PACKAGES.map((pkg) => {
+                    const pkgUrl = `https://wa.me/${CLINIC_INFO.whatsappDigits}?text=${encodeURIComponent(
+                      pkg.whatsappText
+                    )}`;
+                    return (
+                      <a
+                        key={pkg.name}
+                        href={pkgUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pub-package-item"
+                      >
+                        <strong>{pkg.name}</strong>
+                        <span>{pkg.cadence}</span>
+                        <span className="pub-package-item__cta">Consultar no WhatsApp →</span>
+                      </a>
+                    );
+                  })}
                 </div>
-                <div>
-                  <dt>Pacotes promocionais</dt>
-                  <dd>
-                    Planos mensais e quinzenais de banho e tosa com condições especiais para manter
-                    o cuidado em dia.
-                  </dd>
-                </div>
-                <div>
-                  <dt>Busca e entrega (Táxi Dog)</dt>
-                  <dd>
-                    Serviço sob agendamento para buscar e levar seu pet com conforto no Jardim
-                    Guarujá e região.
-                  </dd>
-                </div>
-              </dl>
+
+                <ul className="pub-benefits-list" aria-label="Vantagens dos pacotes">
+                  {GROOMING_BENEFITS.map((benefit) => (
+                    <li key={benefit}>{benefit}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             <div id="agendamento">
@@ -421,15 +614,103 @@ export function HomePage({ onNavigate }) {
                   Escolha a categoria abaixo para consultar disponibilidade, pedir delivery em
                   Marília ou separar seu pedido para retirada no balcão.
                 </p>
-                <a
-                  href={PETSHOP_WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pub-btn pub-btn--brand"
+                <div className="pub-petshop__head-actions">
+                  <a
+                    href={WHATSAPP_CATALOG_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pub-btn pub-btn--brand"
+                  >
+                    <MessageCircle size={17} aria-hidden="true" />
+                    Abrir catálogo no WhatsApp
+                  </a>
+                  <a
+                    href={PETSHOP_WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pub-btn pub-btn--secondary"
+                  >
+                    Falar no {CLINIC_INFO.whatsapp}
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Carrapaticidas e Pulicidas do catálogo real */}
+            <div className="pub-parasites">
+              <div className="pub-subhead">
+                <div>
+                  <h3 className="pub-h3">Carrapaticidas e Pulicidas</h3>
+                  <p className="pub-sublead">
+                    Proteção contra pulgas e carrapatos disponível no balcão ou com entrega.
+                  </p>
+                </div>
+                <div
+                  className="pub-switch"
+                  role="tablist"
+                  aria-label="Espécie de antipulgas e carrapaticidas"
                 >
-                  <MessageCircle size={17} aria-hidden="true" />
-                  Falar com o Pet Shop · {CLINIC_INFO.whatsapp}
-                </a>
+                  {['Cães', 'Gatos'].map((sp) => (
+                    <button
+                      key={sp}
+                      type="button"
+                      role="tab"
+                      aria-selected={antiparasiticSpecies === sp}
+                      className={`pub-switch__btn ${antiparasiticSpecies === sp ? 'is-active' : ''}`}
+                      onClick={() => setAntiparasiticSpecies(sp)}
+                    >
+                      {sp}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pub-parasites-grid">
+                {ANTIPARASITIC_CATALOG[antiparasiticSpecies].map((item) => {
+                  const buyUrl = `https://wa.me/${CLINIC_INFO.whatsappDigits}?text=${encodeURIComponent(
+                    `Olá, Pet Center Marília! Gostaria de consultar o preço e disponibilidade do ${item.name} (${antiparasiticSpecies}).`
+                  )}`;
+                  return (
+                    <article key={item.name} className="pub-parasite-card">
+                      <div className="pub-parasite-card__head">
+                        <div>
+                          <h4 className="pub-parasite-card__title">{item.name}</h4>
+                          <span className="pub-parasite-card__sub">{item.subtitle}</span>
+                        </div>
+                        <span className="pub-parasite-card__days">{item.duration}</span>
+                      </div>
+
+                      <ul className="pub-parasite-card__rules">
+                        <li>{item.minAge}</li>
+                        <li className={item.pregnancyOk ? 'is-ok' : 'is-warn'}>
+                          {item.pregnancy}
+                        </li>
+                      </ul>
+
+                      <div className="pub-parasite-card__actions">
+                        <a
+                          href={buyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="pub-btn pub-btn--primary pub-btn--full"
+                        >
+                          <MessageCircle size={15} aria-hidden="true" />
+                          Pedir no WhatsApp
+                        </a>
+                        {item.manufacturerUrl && (
+                          <a
+                            href={item.manufacturerUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="pub-parasite-card__mfr"
+                          >
+                            Bula / fabricante ↗
+                          </a>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
 
