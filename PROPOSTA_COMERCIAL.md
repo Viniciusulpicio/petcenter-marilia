@@ -1,6 +1,6 @@
 # Kit Comercial — Pet Center Marília & Proposta de Freelance
 
-> Substitua `[LINK_DO_PROTOTIPO]` pela URL publicada antes de enviar.
+> Substitua `https://viniciusulpicio.github.io/petcenter-marilia/` pela URL publicada antes de enviar.
 
 ---
 
@@ -10,7 +10,7 @@ Olá, pessoal do Pet Center Marília! Tudo bem?
 
 Pesquisando o trabalho de vocês no Google, reparei que o link do perfil hoje manda direto para o Instagram e o site antigo de 2021 ficou desatualizado. Como trabalho com desenvolvimento web aqui na região, montei um protótipo já com a marca de vocês para mostrar como daria para resolver isso sem complicação:
 
-[LINK_DO_PROTOTIPO]
+https://viniciusulpicio.github.io/petcenter-marilia/
 
 Nele já estão estruturados os dados reais da clínica com o Dr. Diego Fuzzo (CRMV-SP 27211), os serviços de clínica, vacinação, banho e tosa com pacotes e Táxi Dog, pedidos de produtos do Pet Shop com delivery direto pelo WhatsApp, agendamento rápido para a recepção e um sistema exclusivo de exames e laudos veterinários online (onde o tutor consulta o resultado pelo protocolo e a equipe emite o laudo em A4/PDF com referências automáticas por espécie e idade).
 
@@ -42,7 +42,7 @@ Nos dois cenários, o sistema inclui autenticação segura com hash de senha e n
 
 Montei um protótipo interativo já atendendo aos 5 requisitos descritos na vaga (cadastros integrados, banco de referências editável por espécie e idade, cálculo automático de faixa etária com alertas, emissão de laudo A4/PDF com link público e histórico pesquisável):
 
-- **Link do protótipo:** [LINK_DO_PROTOTIPO]
-- **Acesso interno:** clique em "Acesso Equipe" (ou acesse `#/login`) e use o botão de entrada demonstrativa para testar cadastros, referências, emissão e histórico sem precisar criar conta.
+- **Link do protótipo:** https://viniciusulpicio.github.io/petcenter-marilia/
+- **Acesso interno:** clique em "Área Veterinária" (ou acesse `https://viniciusulpicio.github.io/petcenter-marilia/#/login`) e use o botão de entrada demonstrativa para testar cadastros, referências, emissão e histórico sem precisar criar conta.
 
 Se quiser alinhar detalhes do escopo ou ver algum exame específico que vocês mais emitem, fico à disposição para conversar hoje ainda.
