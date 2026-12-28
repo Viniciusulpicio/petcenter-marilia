@@ -1,0 +1,1165 @@
+/* ==========================================================================
+   Pet Center Marília — Site Institucional Público
+   Sem gradientes decorativos em cards/botões, sem sombras em cards em repouso,
+   hierarquia editorial e variações reais de composição entre seções.
+   ========================================================================== */
+
+.pub-page {
+  min-height: 100vh;
+  background: var(--pub-ground);
+  color: var(--pub-ink);
+  font-family: var(--font-body);
+}
+
+.pub-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Botões base */
+.pub-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  white-space: nowrap;
+}
+
+.pub-btn:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+.pub-btn--primary {
+  background: var(--brand-green-ink);
+  color: #ffffff;
+  border-color: var(--brand-green-ink);
+}
+
+.pub-btn--primary:hover {
+  background: #00632f;
+  border-color: #00632f;
+}
+
+.pub-btn--brand {
+  background: var(--brand-blue);
+  color: #ffffff;
+  border-color: var(--brand-blue);
+}
+
+.pub-btn--brand:hover {
+  background: var(--brand-blue-deep);
+  border-color: var(--brand-blue-deep);
+}
+
+.pub-btn--secondary {
+  background: var(--pub-surface);
+  color: var(--brand-blue);
+  border-color: var(--pub-border);
+}
+
+.pub-btn--secondary:hover {
+  background: var(--brand-blue-soft);
+  border-color: var(--brand-blue);
+}
+
+.pub-btn--on-dark {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+.pub-btn--on-dark:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: #ffffff;
+}
+
+.pub-btn--lg {
+  padding: 14px 24px;
+  font-size: 1rem;
+}
+
+.pub-btn--full {
+  width: 100%;
+}
+
+/* Tipografia de seção */
+.pub-h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--pub-ink);
+}
+
+.pub-lead {
+  margin: 16px 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--pub-muted);
+  max-width: 58ch;
+}
+
+/* ==========================================================================
+   1. Header fixo
+   ========================================================================== */
+.pub-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--pub-surface);
+  border-bottom: 1px solid var(--pub-border);
+}
+
+.pub-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+}
+
+.pub-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.pub-brand__logo {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.pub-brand__meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.pub-brand__name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+  letter-spacing: -0.015em;
+}
+
+.pub-brand__slogan {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--pub-muted);
+}
+
+.pub-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.pub-nav__link {
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--pub-ink);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.pub-nav__link:hover {
+  color: var(--brand-blue);
+  border-bottom-color: var(--brand-blue);
+}
+
+.pub-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.pub-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--pub-border);
+  background: var(--pub-surface);
+  color: var(--pub-ink);
+  cursor: pointer;
+}
+
+.pub-mobile-menu {
+  display: none;
+  border-top: 1px solid var(--pub-border);
+  background: var(--pub-surface);
+  padding: 16px 24px 24px;
+}
+
+.pub-mobile-menu.is-open {
+  display: block;
+}
+
+.pub-mobile-menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.pub-mobile-menu__link {
+  display: block;
+  padding: 12px 4px;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--pub-ink);
+  border-bottom: 1px solid var(--pub-border);
+}
+
+.pub-mobile-menu__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   2. Hero Editorial Full-Bleed
+   ========================================================================== */
+.pub-hero {
+  position: relative;
+  min-height: clamp(540px, 78vh, 740px);
+  display: flex;
+  align-items: flex-end;
+  background: var(--pub-dark);
+  overflow: hidden;
+}
+
+.pub-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.pub-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+}
+
+/* Scrim neutro plano de leitura sobre a fotografia */
+.pub-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 24, 32, 0.56);
+}
+
+.pub-hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 96px 24px 48px;
+}
+
+.pub-hero__copy {
+  max-width: 610px;
+}
+
+.pub-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.3vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.pub-hero__subtitle {
+  margin: 24px 0 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 52ch;
+}
+
+.pub-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.pub-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.pub-hero__fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   3. Clínica Veterinária, Cirurgias, Vacinas e Laboratório
+   ========================================================================== */
+.pub-section {
+  padding: 88px 0;
+}
+
+.pub-clinic {
+  background: var(--pub-ground);
+}
+
+.pub-clinic__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 56px;
+  align-items: start;
+}
+
+.pub-ledger {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--pub-border);
+}
+
+.pub-ledger__item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--pub-border);
+  align-items: baseline;
+}
+
+.pub-ledger__title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pub-ink);
+}
+
+.pub-ledger__desc {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--pub-muted);
+}
+
+.pub-clinic__cta {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.pub-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.pub-text-link:hover {
+  color: var(--brand-blue-deep);
+}
+
+.pub-clinic__visual {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pub-clinic__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--pub-border);
+}
+
+.pub-clinic__note {
+  padding: 16px 18px;
+  background: var(--brand-blue-soft);
+  border-radius: var(--radius-md);
+  border: 1px solid #d7dcf5;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--brand-blue-deep);
+}
+
+.pub-clinic__note strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   4. Banho & Tosa + Agendador Rápido Interativo
+   ========================================================================== */
+.pub-grooming {
+  background: var(--pub-surface);
+  border-top: 1px solid var(--pub-border);
+  border-bottom: 1px solid var(--pub-border);
+}
+
+.pub-grooming__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.pub-grooming__photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--pub-border);
+  margin-top: 28px;
+}
+
+.pub-grooming__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin: 28px 0 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--pub-border);
+}
+
+.pub-grooming__details dt {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--pub-ink);
+  margin-bottom: 4px;
+}
+
+.pub-grooming__details dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--pub-muted);
+}
+
+/* QuickBookingWidget */
+.qb-widget {
+  background: var(--pub-ground);
+  border: 1px solid var(--pub-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.qb-widget__header {
+  margin-bottom: 22px;
+}
+
+.qb-widget__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--pub-ink);
+}
+
+.qb-widget__sub {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--pub-muted);
+}
+
+.qb-field {
+  margin-bottom: 18px;
+}
+
+.qb-field__label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--pub-ink);
+  margin-bottom: 8px;
+}
+
+.qb-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qb-option {
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--pub-border);
+  background: var(--pub-surface);
+  color: var(--pub-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.qb-option:hover {
+  border-color: var(--brand-blue);
+  color: var(--brand-blue);
+}
+
+.qb-option.is-active {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.qb-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--pub-border);
+  background: var(--pub-surface);
+  color: var(--pub-ink);
+  font-size: 0.9375rem;
+}
+
+.qb-input:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+}
+
+.qb-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--pub-border);
+  background: var(--pub-surface);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.qb-toggle:hover {
+  border-color: var(--brand-blue);
+}
+
+.qb-toggle__checkbox {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--brand-blue);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.qb-toggle__text {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--pub-ink);
+  line-height: 1.35;
+}
+
+.qb-preview {
+  margin: 20px 0 22px;
+  padding: 14px 16px;
+  background: var(--pub-surface);
+  border: 1px solid var(--pub-border);
+  border-left: 3px solid var(--brand-green-ink);
+  border-radius: var(--radius-md);
+}
+
+.qb-preview__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brand-green-ink);
+  margin-bottom: 6px;
+}
+
+.qb-preview__text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--pub-ink);
+  white-space: pre-line;
+}
+
+/* ==========================================================================
+   5. Pet Shop & Farmácia (#f1f5f2)
+   ========================================================================== */
+.pub-petshop {
+  background: var(--pub-tint);
+}
+
+.pub-petshop__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: end;
+  margin-bottom: 44px;
+}
+
+.pub-petshop__head-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.pub-petshop__head-right .pub-lead {
+  margin-top: 0;
+}
+
+.pub-petshop__catalog {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.pub-petshop__card {
+  background: var(--pub-surface);
+  border: 1px solid var(--pub-border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.pub-petshop__card-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--pub-ink);
+}
+
+.pub-petshop__card-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--pub-muted);
+}
+
+.pub-petshop__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.pub-petshop__body--media {
+  padding-top: 28px;
+  border-top: 1px solid #d4ded8;
+}
+
+.pub-petshop__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #d4ded8;
+}
+
+.pub-petshop__row {
+  padding: 22px 0;
+  border-bottom: 1px solid #d4ded8;
+}
+
+.pub-petshop__row h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--pub-ink);
+}
+
+.pub-petshop__row p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--pub-muted);
+}
+
+.pub-petshop__pickup {
+  margin-top: 22px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--pub-ink);
+}
+
+.pub-petshop__media {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.pub-petshop__stage {
+  background: var(--pub-surface);
+  border: 1px solid var(--pub-border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pub-petshop__stage img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.pub-petshop__caption {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--pub-muted);
+  border-top: 1px solid var(--pub-border);
+  padding-top: 10px;
+}
+
+/* ==========================================================================
+   6. Portal de Resultados de Exames Online (#2E3191)
+   ========================================================================== */
+.pub-exams {
+  background: var(--brand-blue);
+  color: #ffffff;
+}
+
+.pub-exams .pub-h2 {
+  color: #ffffff;
+}
+
+.pub-exams .pub-lead {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.pub-exams__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.pub-exams__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.pub-exams__input {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: #ffffff;
+  color: var(--pub-ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.pub-exams__input::placeholder {
+  color: #6b7770;
+}
+
+.pub-exams__input:focus {
+  outline: 2px solid var(--brand-green);
+  outline-offset: 2px;
+}
+
+.pub-exams__error {
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+  color: #fde68a;
+}
+
+.pub-exams__demos {
+  margin-top: 20px;
+}
+
+.pub-exams__demos-label {
+  display: block;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 10px;
+}
+
+.pub-exams__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pub-demo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.pub-demo-chip:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ffffff;
+}
+
+.pub-exams__visual {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pub-exams__photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.pub-exams__alt-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   7. Localização e Rodapé
+   ========================================================================== */
+.pub-location {
+  background: var(--pub-ground);
+}
+
+.pub-location__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.pub-location__address {
+  margin: 20px 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--pub-ink);
+  max-width: 48ch;
+}
+
+.pub-location__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.pub-contact-panel {
+  background: var(--pub-surface);
+  border: 1px solid var(--pub-border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+}
+
+.pub-contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-contact-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--pub-border);
+  font-size: 0.9375rem;
+}
+
+.pub-contact-list li:first-child {
+  padding-top: 0;
+}
+
+.pub-contact-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.pub-contact-list__label {
+  color: var(--pub-muted);
+  font-weight: 500;
+}
+
+.pub-contact-list__value {
+  color: var(--pub-ink);
+  font-weight: 600;
+  text-align: right;
+  text-decoration: none;
+}
+
+.pub-contact-list__value:hover {
+  color: var(--brand-blue);
+  text-decoration: underline;
+}
+
+.pub-contact-panel__staff {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--pub-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pub-contact-panel__staff span {
+  font-size: 0.875rem;
+  color: var(--pub-muted);
+}
+
+/* Footer */
+.pub-footer {
+  background: var(--pub-dark);
+  color: rgba(255, 255, 255, 0.88);
+  padding: 52px 0 32px;
+}
+
+.pub-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pub-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pub-footer__logo-wrap {
+  background: #ffffff;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.pub-footer__logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+.pub-footer__brand strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.pub-footer__brand span {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.pub-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.pub-footer__link {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pub-footer__link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.pub-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 22px;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+/* ==========================================================================
+   Responsividade
+   ========================================================================== */
+@media (max-width: 980px) {
+  .pub-clinic__grid,
+  .pub-grooming__grid,
+  .pub-petshop__head,
+  .pub-petshop__body,
+  .pub-exams__grid,
+  .pub-location__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .pub-petshop__catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pub-clinic__photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 860px) {
+  .pub-nav,
+  .pub-header__actions {
+    display: none;
+  }
+
+  .pub-menu-toggle {
+    display: inline-flex;
+  }
+
+  .pub-section {
+    padding: 64px 0;
+  }
+
+  .pub-hero {
+    min-height: 540px;
+  }
+
+  .pub-hero__scrim {
+    background: rgba(16, 24, 32, 0.62);
+  }
+
+  .pub-hero__content {
+    padding: 72px 24px 36px;
+  }
+
+  .pub-ledger__item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .pub-grooming__details {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-petshop__media {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .pub-container {
+    padding: 0 16px;
+  }
+
+  .pub-hero__content {
+    padding: 72px 16px 36px;
+  }
+
+  .pub-brand__slogan {
+    display: none;
+  }
+
+  .pub-petshop__catalog {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-petshop__media {
+    grid-template-columns: 1fr;
+  }
+
+  .qb-widget,
+  .pub-contact-panel {
+    padding: 20px;
+  }
+
+  .pub-contact-list li {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pub-contact-list__value {
+    text-align: left;
+  }
+}

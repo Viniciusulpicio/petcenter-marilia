@@ -1,0 +1,571 @@
+import { buildReportSnapshot } from './clinicalEngine.js';
+
+export const CLINIC_INFO = {
+  name: 'Pet Center Marília',
+  unit: 'Unidade Jd. Guarujá',
+  address: 'Rua João Patrocínio de Araújo, 16 - esquina com Av. João Ramalho',
+  cityState: 'Marília/SP',
+  cep: '17520-600',
+  fullAddress:
+    'Rua João Patrocínio de Araújo, 16 - esquina com Av. João Ramalho, Marília/SP, CEP 17520-600',
+  phone: '(14) 3417-8100',
+  whatsapp: '(14) 99194-3623',
+  whatsappDigits: '5514991943623',
+  email: 'contato@petshopmarilia.com.br',
+  instagram: '@petcentermarilia',
+  responsibleVet: {
+    name: 'Dr. Diego Fuzzo',
+    crmv: 'CRMV-SP 27211',
+    specialty: 'Clínica Médica e Cirúrgica de Pequenos Animais (Anhembi Morumbi, 2009)',
+  },
+};
+
+export const EXAM_PROFILES = [
+  { key: 'hemograma', name: 'Hemograma Completo', sampleType: 'Sangue total (EDTA)' },
+  { key: 'renal', name: 'Perfil Renal', sampleType: 'Soro sanguíneo' },
+  { key: 'hepatico', name: 'Perfil Hepático', sampleType: 'Soro sanguíneo' },
+  { key: 'precirurgico', name: 'Painel Pré-Cirúrgico', sampleType: 'Sangue total + Soro' },
+];
+
+export const INITIAL_REFERENCE_BANK = {
+  hemograma: {
+    Canino: {
+      Filhote: [
+        { key: 'hemacias', label: 'Hemácias', unit: 'M/µL', min: 4.5, max: 6.5 },
+        { key: 'hemoglobina', label: 'Hemoglobina', unit: 'g/dL', min: 10.0, max: 14.5 },
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 30, max: 44 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 8.0, max: 18.0 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 200, max: 500 },
+        { key: 'proteina_plasmatica', label: 'Proteína Plasmática', unit: 'g/dL', min: 5.0, max: 7.2 },
+      ],
+      Adulto: [
+        { key: 'hemacias', label: 'Hemácias', unit: 'M/µL', min: 5.5, max: 8.5 },
+        { key: 'hemoglobina', label: 'Hemoglobina', unit: 'g/dL', min: 12.0, max: 18.0 },
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 37, max: 55 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 6.0, max: 17.0 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 175, max: 500 },
+        { key: 'proteina_plasmatica', label: 'Proteína Plasmática', unit: 'g/dL', min: 6.0, max: 8.0 },
+      ],
+      Idoso: [
+        { key: 'hemacias', label: 'Hemácias', unit: 'M/µL', min: 5.2, max: 8.0 },
+        { key: 'hemoglobina', label: 'Hemoglobina', unit: 'g/dL', min: 11.5, max: 17.5 },
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 35, max: 52 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 5.8, max: 16.5 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 175, max: 480 },
+        { key: 'proteina_plasmatica', label: 'Proteína Plasmática', unit: 'g/dL', min: 6.0, max: 8.2 },
+      ],
+    },
+    Felino: {
+      Filhote: [
+        { key: 'hemacias', label: 'Hemácias', unit: 'M/µL', min: 5.0, max: 8.5 },
+        { key: 'hemoglobina', label: 'Hemoglobina', unit: 'g/dL', min: 8.5, max: 13.5 },
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 26, max: 40 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 6.5, max: 19.5 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 230, max: 680 },
+        { key: 'proteina_plasmatica', label: 'Proteína Plasmática', unit: 'g/dL', min: 5.2, max: 7.5 },
+      ],
+      Adulto: [
+        { key: 'hemacias', label: 'Hemácias', unit: 'M/µL', min: 5.5, max: 10.0 },
+        { key: 'hemoglobina', label: 'Hemoglobina', unit: 'g/dL', min: 9.0, max: 15.0 },
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 28, max: 45 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 5.5, max: 19.5 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 200, max: 600 },
+        { key: 'proteina_plasmatica', label: 'Proteína Plasmática', unit: 'g/dL', min: 6.0, max: 8.0 },
+      ],
+      Idoso: [
+        { key: 'hemacias', label: 'Hemácias', unit: 'M/µL', min: 5.0, max: 9.5 },
+        { key: 'hemoglobina', label: 'Hemoglobina', unit: 'g/dL', min: 8.5, max: 14.5 },
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 27, max: 44 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 5.0, max: 18.0 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 180, max: 580 },
+        { key: 'proteina_plasmatica', label: 'Proteína Plasmática', unit: 'g/dL', min: 6.2, max: 8.4 },
+      ],
+    },
+  },
+  renal: {
+    Canino: {
+      Filhote: [
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 15, max: 48 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.4, max: 1.1 },
+        { key: 'fosforo', label: 'Fósforo', unit: 'mg/dL', min: 4.5, max: 8.5 },
+        { key: 'sdma', label: 'SDMA', unit: 'µg/dL', min: 0, max: 16 },
+        { key: 'proteina_total', label: 'Proteína Total', unit: 'g/dL', min: 4.8, max: 7.0 },
+      ],
+      Adulto: [
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 20, max: 56 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.5, max: 1.5 },
+        { key: 'fosforo', label: 'Fósforo', unit: 'mg/dL', min: 2.5, max: 6.0 },
+        { key: 'sdma', label: 'SDMA', unit: 'µg/dL', min: 0, max: 14 },
+        { key: 'proteina_total', label: 'Proteína Total', unit: 'g/dL', min: 5.4, max: 7.5 },
+      ],
+      Idoso: [
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 20, max: 60 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.6, max: 1.6 },
+        { key: 'fosforo', label: 'Fósforo', unit: 'mg/dL', min: 2.5, max: 5.8 },
+        { key: 'sdma', label: 'SDMA', unit: 'µg/dL', min: 0, max: 14 },
+        { key: 'proteina_total', label: 'Proteína Total', unit: 'g/dL', min: 5.4, max: 7.6 },
+      ],
+    },
+    Felino: {
+      Filhote: [
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 28, max: 64 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.5, max: 1.3 },
+        { key: 'fosforo', label: 'Fósforo', unit: 'mg/dL', min: 4.5, max: 8.2 },
+        { key: 'sdma', label: 'SDMA', unit: 'µg/dL', min: 0, max: 14 },
+        { key: 'proteina_total', label: 'Proteína Total', unit: 'g/dL', min: 5.2, max: 7.4 },
+      ],
+      Adulto: [
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 30, max: 65 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.8, max: 1.8 },
+        { key: 'fosforo', label: 'Fósforo', unit: 'mg/dL', min: 3.0, max: 6.5 },
+        { key: 'sdma', label: 'SDMA', unit: 'µg/dL', min: 0, max: 14 },
+        { key: 'proteina_total', label: 'Proteína Total', unit: 'g/dL', min: 5.8, max: 7.8 },
+      ],
+      Idoso: [
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 32, max: 70 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.8, max: 2.0 },
+        { key: 'fosforo', label: 'Fósforo', unit: 'mg/dL', min: 3.0, max: 6.2 },
+        { key: 'sdma', label: 'SDMA', unit: 'µg/dL', min: 0, max: 14 },
+        { key: 'proteina_total', label: 'Proteína Total', unit: 'g/dL', min: 6.0, max: 8.0 },
+      ],
+    },
+  },
+  hepatico: {
+    Canino: {
+      Filhote: [
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 10, max: 75 },
+        { key: 'fosfatase_alcalina', label: 'Fosfatase Alcalina', unit: 'U/L', min: 40, max: 280 },
+        { key: 'albumina', label: 'Albumina', unit: 'g/dL', min: 2.3, max: 3.6 },
+        { key: 'bilirrubina_total', label: 'Bilirrubina Total', unit: 'mg/dL', min: 0.1, max: 0.5 },
+        { key: 'ggt', label: 'GGT', unit: 'U/L', min: 1, max: 10 },
+      ],
+      Adulto: [
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 10, max: 88 },
+        { key: 'fosfatase_alcalina', label: 'Fosfatase Alcalina', unit: 'U/L', min: 20, max: 156 },
+        { key: 'albumina', label: 'Albumina', unit: 'g/dL', min: 2.6, max: 3.8 },
+        { key: 'bilirrubina_total', label: 'Bilirrubina Total', unit: 'mg/dL', min: 0.1, max: 0.5 },
+        { key: 'ggt', label: 'GGT', unit: 'U/L', min: 1, max: 12 },
+      ],
+      Idoso: [
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 10, max: 95 },
+        { key: 'fosfatase_alcalina', label: 'Fosfatase Alcalina', unit: 'U/L', min: 20, max: 170 },
+        { key: 'albumina', label: 'Albumina', unit: 'g/dL', min: 2.5, max: 3.7 },
+        { key: 'bilirrubina_total', label: 'Bilirrubina Total', unit: 'mg/dL', min: 0.1, max: 0.5 },
+        { key: 'ggt', label: 'GGT', unit: 'U/L', min: 1, max: 12 },
+      ],
+    },
+    Felino: {
+      Filhote: [
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 12, max: 80 },
+        { key: 'fosfatase_alcalina', label: 'Fosfatase Alcalina', unit: 'U/L', min: 25, max: 160 },
+        { key: 'albumina', label: 'Albumina', unit: 'g/dL', min: 2.4, max: 3.6 },
+        { key: 'bilirrubina_total', label: 'Bilirrubina Total', unit: 'mg/dL', min: 0.1, max: 0.4 },
+        { key: 'ggt', label: 'GGT', unit: 'U/L', min: 1, max: 8 },
+      ],
+      Adulto: [
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 12, max: 83 },
+        { key: 'fosfatase_alcalina', label: 'Fosfatase Alcalina', unit: 'U/L', min: 10, max: 90 },
+        { key: 'albumina', label: 'Albumina', unit: 'g/dL', min: 2.5, max: 3.9 },
+        { key: 'bilirrubina_total', label: 'Bilirrubina Total', unit: 'mg/dL', min: 0.1, max: 0.4 },
+        { key: 'ggt', label: 'GGT', unit: 'U/L', min: 1, max: 10 },
+      ],
+      Idoso: [
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 12, max: 88 },
+        { key: 'fosfatase_alcalina', label: 'Fosfatase Alcalina', unit: 'U/L', min: 10, max: 95 },
+        { key: 'albumina', label: 'Albumina', unit: 'g/dL', min: 2.4, max: 3.8 },
+        { key: 'bilirrubina_total', label: 'Bilirrubina Total', unit: 'mg/dL', min: 0.1, max: 0.5 },
+        { key: 'ggt', label: 'GGT', unit: 'U/L', min: 1, max: 10 },
+      ],
+    },
+  },
+  precirurgico: {
+    Canino: {
+      Filhote: [
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 30, max: 44 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 8.0, max: 18.0 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 200, max: 500 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.4, max: 1.1 },
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 15, max: 48 },
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 10, max: 75 },
+        { key: 'glicose', label: 'Glicose', unit: 'mg/dL', min: 75, max: 125 },
+      ],
+      Adulto: [
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 37, max: 55 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 6.0, max: 17.0 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 175, max: 500 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.5, max: 1.5 },
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 20, max: 56 },
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 10, max: 88 },
+        { key: 'glicose', label: 'Glicose', unit: 'mg/dL', min: 70, max: 118 },
+      ],
+      Idoso: [
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 35, max: 52 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 5.8, max: 16.5 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 175, max: 480 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.6, max: 1.6 },
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 20, max: 60 },
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 10, max: 95 },
+        { key: 'glicose', label: 'Glicose', unit: 'mg/dL', min: 70, max: 120 },
+      ],
+    },
+    Felino: {
+      Filhote: [
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 26, max: 40 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 6.5, max: 19.5 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 230, max: 680 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.5, max: 1.3 },
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 28, max: 64 },
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 12, max: 80 },
+        { key: 'glicose', label: 'Glicose', unit: 'mg/dL', min: 75, max: 135 },
+      ],
+      Adulto: [
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 28, max: 45 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 5.5, max: 19.5 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 200, max: 600 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.8, max: 1.8 },
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 30, max: 65 },
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 12, max: 83 },
+        { key: 'glicose', label: 'Glicose', unit: 'mg/dL', min: 72, max: 140 },
+      ],
+      Idoso: [
+        { key: 'hematocrito', label: 'Hematócrito', unit: '%', min: 27, max: 44 },
+        { key: 'leucocitos', label: 'Leucócitos', unit: 'mil/µL', min: 5.0, max: 18.0 },
+        { key: 'plaquetas', label: 'Plaquetas', unit: 'mil/µL', min: 180, max: 580 },
+        { key: 'creatinina', label: 'Creatinina', unit: 'mg/dL', min: 0.8, max: 2.0 },
+        { key: 'ureia', label: 'Ureia', unit: 'mg/dL', min: 32, max: 70 },
+        { key: 'alt', label: 'ALT (TGP)', unit: 'U/L', min: 12, max: 88 },
+        { key: 'glicose', label: 'Glicose', unit: 'mg/dL', min: 72, max: 145 },
+      ],
+    },
+  },
+};
+
+export const INITIAL_TUTORS = [
+  {
+    id: 'TUT-01',
+    name: 'Mariana Oliveira',
+    phone: '(14) 99712-4410',
+    document: '384.219.508-12',
+    neighborhood: 'Jardim Guarujá',
+    city: 'Marília/SP',
+  },
+  {
+    id: 'TUT-02',
+    name: 'Carlos Eduardo Lima',
+    phone: '(14) 99645-8821',
+    document: '291.740.318-04',
+    neighborhood: 'Fragata',
+    city: 'Marília/SP',
+  },
+  {
+    id: 'TUT-03',
+    name: 'Fernanda Souza',
+    phone: '(14) 99803-1190',
+    document: '412.605.928-77',
+    neighborhood: 'Maria Izabel',
+    city: 'Marília/SP',
+  },
+  {
+    id: 'TUT-04',
+    name: 'Roberto Alves',
+    phone: '(14) 99124-5509',
+    document: '189.432.678-55',
+    neighborhood: 'Nova Marília',
+    city: 'Marília/SP',
+  },
+  {
+    id: 'TUT-05',
+    name: 'Juliana Mendes',
+    phone: '(14) 99788-3022',
+    document: '356.814.228-90',
+    neighborhood: 'Jardim Esmeralda',
+    city: 'Marília/SP',
+  },
+  {
+    id: 'TUT-06',
+    name: 'Thiago Ribeiro',
+    phone: '(14) 99610-7743',
+    document: '445.109.738-31',
+    neighborhood: 'Palmital',
+    city: 'Marília/SP',
+  },
+];
+
+export const INITIAL_PATIENTS = [
+  {
+    id: 'PAC-01',
+    tutorId: 'TUT-01',
+    name: 'Thor',
+    species: 'Canino',
+    breed: 'Golden Retriever',
+    sex: 'Macho',
+    weightKg: 31.4,
+    birthDate: '2022-12-10',
+  },
+  {
+    id: 'PAC-02',
+    tutorId: 'TUT-02',
+    name: 'Mia',
+    species: 'Felino',
+    breed: 'SRD',
+    sex: 'Fêmea',
+    weightKg: 3.8,
+    birthDate: '2016-08-03',
+  },
+  {
+    id: 'PAC-03',
+    tutorId: 'TUT-03',
+    name: 'Bento',
+    species: 'Canino',
+    breed: 'Shih Tzu',
+    sex: 'Macho',
+    weightKg: 3.2,
+    birthDate: '2026-06-20',
+  },
+  {
+    id: 'PAC-04',
+    tutorId: 'TUT-04',
+    name: 'Luna',
+    species: 'Felino',
+    breed: 'Siamês',
+    sex: 'Fêmea',
+    weightKg: 4.1,
+    birthDate: '2023-02-11',
+  },
+  {
+    id: 'PAC-05',
+    tutorId: 'TUT-05',
+    name: 'Mel',
+    species: 'Canino',
+    breed: 'Poodle',
+    sex: 'Fêmea',
+    weightKg: 7.6,
+    birthDate: '2015-10-09',
+  },
+  {
+    id: 'PAC-06',
+    tutorId: 'TUT-06',
+    name: 'Paçoca',
+    species: 'Canino',
+    breed: 'Vira-lata (SRD)',
+    sex: 'Macho',
+    weightKg: 14.2,
+    birthDate: '2021-01-27',
+  },
+  {
+    id: 'PAC-07',
+    tutorId: 'TUT-01',
+    name: 'Amora',
+    species: 'Felino',
+    breed: 'Persa',
+    sex: 'Fêmea',
+    weightKg: 1.9,
+    birthDate: '2026-05-14',
+  },
+];
+
+export const INITIAL_VETS = [
+  {
+    id: 'VET-01',
+    name: 'Dr. Diego Fuzzo',
+    crmv: 'CRMV-SP 27211',
+    clinic: 'Pet Center Marília',
+    phone: '(14) 3417-8100',
+    email: 'diego@petcentermarilia.com.br',
+  },
+  {
+    id: 'VET-02',
+    name: 'Dra. Beatriz Nogueira',
+    crmv: 'CRMV-SP 40918',
+    clinic: 'Pet Center Marília',
+    phone: '(14) 3417-8100',
+    email: 'beatriz.nogueira@petshopmarilia.com.br',
+  },
+  {
+    id: 'VET-03',
+    name: 'Dr. Lucas Vasconcelos',
+    crmv: 'CRMV-SP 29541',
+    clinic: 'Clínica Vet Esmeralda',
+    phone: '(14) 3433-1900',
+    email: 'lucas@vetesmeralda.com.br',
+  },
+  {
+    id: 'VET-04',
+    name: 'Dra. Marina Castilho',
+    crmv: 'CRMV-SP 44780',
+    clinic: 'Hospital Vet Cascata',
+    phone: '(14) 3422-4150',
+    email: 'marina.castilho@vetcascata.com.br',
+  },
+];
+
+const tutorById = (id) => INITIAL_TUTORS.find((t) => t.id === id);
+const patientById = (id) => INITIAL_PATIENTS.find((p) => p.id === id);
+const vetById = (id) => INITIAL_VETS.find((v) => v.id === id);
+const profileByKey = (key) => EXAM_PROFILES.find((e) => e.key === key);
+
+function seedReport({ id, patientId, vetId, examProfileKey, issuedAt, status, valuesMap, notes }) {
+  const patient = patientById(patientId);
+  const tutor = tutorById(patient.tutorId);
+  const vet = vetById(vetId);
+  const profile = profileByKey(examProfileKey);
+
+  return buildReportSnapshot(
+    {
+      id,
+      patient,
+      tutor,
+      vet,
+      examProfileKey: profile.key,
+      examProfileName: profile.name,
+      sampleType: profile.sampleType,
+      valuesMap,
+      notes,
+      responsibleVet: CLINIC_INFO.responsibleVet,
+      issuedAt,
+      status,
+    },
+    INITIAL_REFERENCE_BANK
+  );
+}
+
+export const INITIAL_REPORTS = [
+  seedReport({
+    id: 'PCM-2026-0148',
+    patientId: 'PAC-02',
+    vetId: 'VET-01',
+    examProfileKey: 'renal',
+    issuedAt: '2026-12-28T10:42:00',
+    status: 'Aguardando liberação',
+    valuesMap: {
+      ureia: '64',
+      creatinina: '2,4',
+      fosforo: '5,1',
+      sdma: '13',
+      proteina_total: '7,2',
+    },
+    notes:
+      'Paciente felina idosa em acompanhamento renal semestral. Sugere-se correlação com urinálise (densidade e UPC).',
+  }),
+  seedReport({
+    id: 'PCM-2026-0147',
+    patientId: 'PAC-03',
+    vetId: 'VET-02',
+    examProfileKey: 'hemograma',
+    issuedAt: '2026-12-28T09:55:00',
+    status: 'Aguardando liberação',
+    valuesMap: {
+      hemacias: '5,4',
+      hemoglobina: '12,1',
+      hematocrito: '36',
+      leucocitos: '21,2',
+      plaquetas: '340',
+      proteina_plasmatica: '6,3',
+    },
+    notes:
+      'Leucocitose discreta observada em filhote; correlacionar com quadro clínico e protocolo vacinal recente.',
+  }),
+  seedReport({
+    id: 'PCM-2026-0146',
+    patientId: 'PAC-01',
+    vetId: 'VET-01',
+    examProfileKey: 'hepatico',
+    issuedAt: '2026-12-28T09:10:00',
+    status: 'Liberado',
+    valuesMap: {
+      alt: '48',
+      fosfatase_alcalina: '72',
+      albumina: '3,2',
+      bilirrubina_total: '0,2',
+      ggt: '5',
+    },
+    notes: 'Enzimas hepáticas dentro dos parâmetros fisiológicos para cão adulto.',
+  }),
+  seedReport({
+    id: 'PCM-2026-0145',
+    patientId: 'PAC-05',
+    vetId: 'VET-03',
+    examProfileKey: 'precirurgico',
+    issuedAt: '2026-12-28T08:35:00',
+    status: 'Aguardando liberação',
+    valuesMap: {
+      hematocrito: '43',
+      leucocitos: '9,8',
+      plaquetas: '285',
+      creatinina: '1,1',
+      ureia: '42',
+      alt: '54',
+      glicose: '94',
+    },
+    notes: 'Avaliação pré-anestésica para profilaxia periodontal. Parâmetros estáveis.',
+  }),
+  seedReport({
+    id: 'PCM-2026-0144',
+    patientId: 'PAC-04',
+    vetId: 'VET-02',
+    examProfileKey: 'hemograma',
+    issuedAt: '2026-12-27T17:20:00',
+    status: 'Enviado ao tutor',
+    valuesMap: {
+      hemacias: '7,8',
+      hemoglobina: '12,4',
+      hematocrito: '38',
+      leucocitos: '10,4',
+      plaquetas: '310',
+      proteina_plasmatica: '6,8',
+    },
+    notes: 'Série vermelha, branca e plaquetária sem alterações dignas de nota.',
+  }),
+  seedReport({
+    id: 'PCM-2026-0143',
+    patientId: 'PAC-06',
+    vetId: 'VET-01',
+    examProfileKey: 'precirurgico',
+    issuedAt: '2026-12-27T15:05:00',
+    status: 'Enviado ao tutor',
+    valuesMap: {
+      hematocrito: '46',
+      leucocitos: '11,2',
+      plaquetas: '260',
+      creatinina: '1,0',
+      ureia: '36',
+      alt: '41',
+      glicose: '89',
+    },
+    notes: 'Paciente apto do ponto de vista hematológico e bioquímico básico para procedimento eletivo.',
+  }),
+  seedReport({
+    id: 'PCM-2026-0142',
+    patientId: 'PAC-07',
+    vetId: 'VET-04',
+    examProfileKey: 'hemograma',
+    issuedAt: '2026-12-26T16:15:00',
+    status: 'Liberado',
+    valuesMap: {
+      hemacias: '6,7',
+      hemoglobina: '10,8',
+      hematocrito: '33',
+      leucocitos: '12,6',
+      plaquetas: '390',
+      proteina_plasmatica: '6,1',
+    },
+    notes: 'Exame de rotina pediátrico em felina sem intercorrências.',
+  }),
+  seedReport({
+    id: 'PCM-2026-0141',
+    patientId: 'PAC-05',
+    vetId: 'VET-03',
+    examProfileKey: 'renal',
+    issuedAt: '2026-12-24T11:30:00',
+    status: 'Enviado ao tutor',
+    valuesMap: {
+      ureia: '68',
+      creatinina: '1,8',
+      fosforo: '4,6',
+      sdma: '15',
+      proteina_total: '6,9',
+    },
+    notes:
+      'Azotemia discreta e SDMA discretamente elevado. Recomendado retorno para reavaliação hídrica e renal.',
+  }),
+];
